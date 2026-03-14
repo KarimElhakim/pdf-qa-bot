@@ -1,0 +1,22 @@
+# Render.com deployment configuration
+# Connect your GitHub repo to Render and it reads this file automatically
+
+services:
+  - type: web
+    name: pdf-qa-bot-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    rootDir: backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: GROQ_API_KEY
+        sync: false   # set this manually in Render dashboard — never commit API keys
+      - key: CORS_ORIGINS
+        value: https://karimelhakim.github.io
+      - key: EMBEDDING_MODEL
+        value: all-MiniLM-L6-v2
